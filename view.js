@@ -60,7 +60,7 @@ export const dayTiles = (d, p) => [
   ['Najvyšší výkon', d.kwh ? `${num(d.peak.kw, 2)} kW o ${hm(d.peak.t)}` : '0 kW'],
   ['Dopad na panely', `${num(d.gti, 2)} kWh/m²`],
   ['Dopad na vodorovnú plochu', `${num(d.ghi, 2)} kWh/m²`],
-  ['Slnečný svit', `${num(d.sunHours, 1)} h`],
+  ['Slnečný svit (model)', `${num(d.sunHours, 1)} h`],
   ['Priemerná oblačnosť', `${num(d.cloud)} %`],
   ['Východ a západ slnka', `${hm(d.sunrise)} – ${hm(d.sunset)}`],
   ...(d.revenue == null ? [] : [
@@ -76,7 +76,6 @@ export const yearTiles = (y, p) => [
   ['Na 1 kWp', `${num(y.total.kwh / p.kwp)} kWh`],
   ['Dopad na panely', `${num(y.total.gti)} kWh/m²`],
   ['Slnečné dni', `${num(y.total.sunny)} za rok`],
-  ['Slnečný svit', `${num(y.total.sunHours)} h`],
 ];
 export const hourRows = d => [
   ['Hodina', 'Dopad (W/m²)', 'Teplota (°C)', 'Výroba (kWh)', 'Cena (€/MWh)', 'Hodnota (€)'],
@@ -86,10 +85,10 @@ export const weekRows = days => [
   ['Deň', 'Výroba (kWh)', 'Dopad (kWh/m²)', 'Svit (h)', 'Oblačnosť (%)', 'Hodnota (€)'],
   ...days.map(d => [dateLabel(d.date, { weekday: 'short', day: 'numeric', month: 'numeric' }), num(d.kwh, 1), num(d.gti, 2), num(d.sunHours, 1), num(d.cloud), num(d.revenue, 2)]),
 ];
-const monthRow = (name, m) => [name, num(m.kwh), num(m.sd), num(m.kwh / m.days, 1), num(m.gti, 1), num(m.ghi, 1), num(m.sunny, 1), num(m.sunHours)];
+const monthRow = (name, m) => [name, num(m.kwh), num(m.sd), num(m.kwh / m.days, 1), num(m.gti, 1), num(m.ghi, 1), num(m.sunny, 1)];
 export const yearRows = y => [
-  ['Mesiac', 'Výroba (kWh)', '± medzi rokmi', 'Denne (kWh)', 'Dopad na panely (kWh/m²)', 'Dopad vodorovne (kWh/m²)', 'Slnečné dni', 'Svit (h)'],
+  ['Mesiac', 'Výroba (kWh)', '± medzi rokmi', 'Denne (kWh)', 'Dopad na panely (kWh/m²)', 'Dopad vodorovne (kWh/m²)', 'Slnečné dni'],
   ...y.months.map((m, i) => monthRow(MONTHS[i], m)), monthRow('Spolu', y.total),
 ];
 export const PRICE_NOTE = 'Cena OKTE pre tento deň ešte nie je zverejnená. Ceny na zajtra vychádzajú denne okolo 13:00.';
-export const SUNNY_NOTE = 'Slnečný deň = priemerná oblačnosť pod 20 % (jasný deň podľa SHMÚ), počítané z modelu ERA5, nie zo stanice.';
+export const SUNNY_NOTE = 'Slnečný deň = priemerná oblačnosť pod 20 % (jasný deň podľa SHMÚ), počítané z modelu ERA5. Model ráta aj tenkú vysokú oblačnosť, preto ukazuje menej dní než stanice SHMÚ (v nížinách asi 60 – 75 ročne).';

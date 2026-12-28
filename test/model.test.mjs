@@ -54,12 +54,12 @@ test('zmena času: 23 a 25 hodín', () => {
 });
 
 test('typický rok: priemer rokov, odchýlka, slnečné dni', () => {
-  const json = { hourly: { time: [], global_tilted_irradiance: [], temperature_2m: [], wind_speed_10m: [] }, daily: { time: [], cloud_cover_mean: [], sunshine_duration: [], shortwave_radiation_sum: [] } };
+  const json = { hourly: { time: [], global_tilted_irradiance: [], temperature_2m: [], wind_speed_10m: [] }, daily: { time: [], cloud_cover_mean: [], shortwave_radiation_sum: [] } };
   for (const [y, g] of [[2024, 400], [2025, 600]])
     for (let t = Date.UTC(y, 0, 1); t < Date.UTC(y + 1, 0, 1); t += 86400e3) {
       const day = new Date(t).toISOString().slice(0, 10);
       json.hourly.time.push(day + 'T12:00'); json.hourly.global_tilted_irradiance.push(g); json.hourly.temperature_2m.push(20); json.hourly.wind_speed_10m.push(2);
-      json.daily.time.push(day); json.daily.cloud_cover_mean.push(day.endsWith('-01') ? 19 : 20); json.daily.sunshine_duration.push(3600); json.daily.shortwave_radiation_sum.push(3.6);
+      json.daily.time.push(day); json.daily.cloud_cover_mean.push(day.endsWith('-01') ? 19 : 20); json.daily.shortwave_radiation_sum.push(3.6);
     }
   const y = typicalYear(json, p);
   assert.deepEqual([y.from, y.to, y.total.sunny], ['2024', '2025', 12]);

@@ -72,7 +72,7 @@ export function typicalYear(json, p) {
   const years = new Map();
   const cell = time => {
     const y = time.slice(0, 4);
-    if (!years.has(y)) years.set(y, Array.from({ length: 12 }, () => ({ kwh: 0, gti: 0, ghi: 0, sunHours: 0, sunny: 0, days: 0 })));
+    if (!years.has(y)) years.set(y, Array.from({ length: 12 }, () => ({ kwh: 0, gti: 0, ghi: 0, sunny: 0, days: 0 })));
     return years.get(y)[+time.slice(5, 7) - 1];
   };
   const h = json.hourly, d = json.daily;
@@ -84,11 +84,10 @@ export function typicalYear(json, p) {
     c.kwh += power(p, g, h.temperature_2m[i], h.wind_speed_10m[i]);
   });
   d.time.forEach((time, i) => {
-    if (d.cloud_cover_mean[i] == null || d.sunshine_duration[i] == null || d.shortwave_radiation_sum[i] == null) throw new Error('Archív počasia je neúplný.');
+    if (d.cloud_cover_mean[i] == null || d.shortwave_radiation_sum[i] == null) throw new Error('Archív počasia je neúplný.');
     const c = cell(time);
     c.days++;
     c.ghi += d.shortwave_radiation_sum[i] / 3.6; // MJ -> kWh
-    c.sunHours += d.sunshine_duration[i] / 3600;
     c.sunny += d.cloud_cover_mean[i] < 20; // „jasný deň“ podľa SHMÚ
   });
   const all = [...years.values()];

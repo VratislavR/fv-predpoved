@@ -33,7 +33,9 @@ P  = kWp · G/1000 · 0,97 · (1 − 0,0035 · (Tc − 25)) · (1 − straty)
 - `G` ožiarenie panelov (W/m²), `T` teplota vzduchu (°C), `v` vietor (m/s), 0,97 odraz na skle.
 - Predvolené straty 14 % zahŕňajú aj menič. Výkon sa oreže na výkon meniča, ak je zadaný.
 - Hodnota výroby je súčet výroby × ceny v každej 15-minútovke.
-- Slnečný deň = priemerná oblačnosť pod 20 % (jasný deň podľa SHMÚ).
+- Slnečný deň = priemerná oblačnosť pod 20 % (jasný deň podľa SHMÚ). Model ERA5 ich dáva menej než stanice: Bratislava asi 42 ročne, SHMÚ uvádza pre nížiny 60 – 75.
+- Ročné hodiny svitu appka neuvádza, archív ich nadhodnocuje asi o polovicu (Bratislava 3 122 h, stanica asi 2 075 h). Aj denný svit berte ako orientačný.
+- Kontrola na skutočných dátach (28. 12. 2026): Bratislava, juh, 35°, straty 14 % → 1 203 kWh/kWp ročne; PVGIS podľa slovenského predajcu 1 205.
 
 ## Obmedzenia
 

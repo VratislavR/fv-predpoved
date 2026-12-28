@@ -18,6 +18,6 @@ export const getArchive = p => {
   return getJson('https://archive-api.open-meteo.com/v1/archive', {
     ...place(p), start_date: `${last - 9}-01-01`, end_date: `${last}-12-31`, models: 'era5_seamless', timezone: 'auto',
     hourly: 'global_tilted_irradiance,temperature_2m,wind_speed_10m',
-    daily: 'shortwave_radiation_sum,sunshine_duration,cloud_cover_mean',
+    daily: 'shortwave_radiation_sum,cloud_cover_mean',
   });
 };
