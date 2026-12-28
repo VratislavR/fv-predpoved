@@ -38,6 +38,10 @@ jobs:
           git diff --cached --quiet || git commit -m "Ceny OKTE"
           git pull --rebase origin main
           git push
+      - name: Kontrola na skutočnom počasí
+        if: github.event_name != 'schedule'
+        continue-on-error: true # Open-Meteo má limit na zdieľané IP adresy
+        run: node scripts/check-live.mjs
       - run: |
           mkdir _site
           cp -r index.html *.js style.css vendor data _site/
