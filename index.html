@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FV predpoveď: výroba elektrárne a ceny OKTE</title>
+<meta name="description" content="Predpoveď výroby fotovoltickej elektrárne podľa GPS, sklonu a orientácie so spotovými cenami OKTE a exportom do PDF.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='4' fill='%23f47230'/></svg>">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>FV predpoveď</h1><p>Výroba elektrárne z predpovede počasia a jej hodnota na spotovom trhu OKTE</p></header>
+<main>
+<form id="form">
+  <h2>Poloha</h2>
+  <button type="button" id="gps">Načítať moju polohu (GPS)</button>
+  <label>Obec <input id="town" type="search" placeholder="napr. Trnava" autocomplete="off"></label>
+  <ul id="towns"></ul>
+  <div id="map" role="application" aria-label="Mapa, kliknutím určíte polohu"></div>
+  <div class="pair">
+    <label>Zem. šírka <input name="lat" type="number" min="-60" max="70" step="any" required></label>
+    <label>Zem. dĺžka <input name="lon" type="number" min="-180" max="180" step="any" required></label>
+  </div>
+  <h2>Elektráreň</h2>
+  <div class="pair">
+    <label>Výkon panelov (kWp) <input name="kwp" type="number" min="0.1" max="100000" step="any" required></label>
+    <label>Výkon meniča (kW) <input name="ac" type="number" min="0.1" step="any" placeholder="bez obmedzenia"></label>
+    <label>Sklon (°) <input name="tilt" type="number" min="0" max="90" step="any" required></label>
+    <label>Natočenie (°) <input name="az" type="number" min="0" max="360" step="any" required aria-describedby="azhelp"></label>
+    <label>Straty systému (%) <input name="loss" type="number" min="0" max="60" step="any" required></label>
+  </div>
+  <p id="azhelp" class="note">Natočenie podľa kompasu: 90 = východ, 180 = juh, 270 = západ. Sklon: 0 = vodorovne. Straty zahŕňajú menič, káble a znečistenie.</p>
+  <button class="primary">Vypočítať</button>
+</form>
+<div id="results">
+  <p id="status" role="status"></p>
+  <section id="forecast" hidden>
+    <div class="head"><h2>Najbližších 7 dní</h2></div>
+    <div id="days" role="group" aria-label="Výber dňa"></div>
+    <div class="head"><h2 id="daytitle"></h2><button type="button" id="pdfday">Stiahnuť PDF dňa</button></div>
+    <dl id="tiles" class="tiles"></dl>
+    <p id="pricenote" class="note"></p>
+    <h3>Výkon elektrárne (kW)</h3><div id="chpower" class="chart"></div>
+    <div id="pricebox"><h3>Spotová cena OKTE (€/MWh)</h3><div id="chprice" class="chart"></div></div>
+    <details><summary>Hodinová tabuľka</summary><div class="scroll"><table id="hours"></table></div></details>
+  </section>
+  <section>
+    <div class="head"><h2>Celý rok po mesiacoch</h2><button type="button" id="pdfyear" hidden>Stiahnuť PDF roka</button></div>
+    <p class="note">Typický rok ako priemer posledných 10 rokov skutočného počasia v zvolenej polohe. Predpoveď počasia na rok dopredu neexistuje.</p>
+    <button type="button" id="calcyear">Vypočítať celý rok</button>
+    <p id="ystatus" role="status"></p>
+    <div id="year" hidden>
+      <dl id="ytiles" class="tiles"></dl>
+      <h3>Výroba (kWh za mesiac)</h3><div id="chyear" class="chart"></div>
+      <div class="scroll"><table id="months"></table></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>
+  <p>Počasie: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0, nekomerčné použitie). Archív: ERA5, Copernicus/ECMWF. Ceny: <a href="https://www.okte.sk/">OKTE, a.s.</a>, denný trh, bez DPH a poplatkov.</p>
+  <p>Výsledky sú teoretický odhad bez tienenia, snehu a porúch, nie záruka výroby. Súradnice sa posielajú len službe Open-Meteo a mapovým dlaždiciam OpenStreetMap.</p>
+</footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
